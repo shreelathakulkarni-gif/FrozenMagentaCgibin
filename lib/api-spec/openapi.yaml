@@ -10,6 +10,14 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: profile
+    description: User profile operations
+  - name: dashboard
+    description: Dashboard summary operations
+  - name: interviews
+    description: Interview practice operations
+  - name: feedback
+    description: Interview feedback operations
 paths:
   /healthz:
     get:
@@ -24,6 +32,164 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /profile:
+    get:
+      operationId: getProfile
+      tags: [profile]
+      summary: Get the current profile
+      responses:
+        "200":
+          description: Current profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+    patch:
+      operationId: updateProfile
+      tags: [profile]
+      summary: Update the current profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard performance summary
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+  /interviews:
+    get:
+      operationId: listInterviews
+      tags: [interviews]
+      summary: List interview history
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [completed, in_progress]
+      responses:
+        "200":
+          description: Interview history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Interview"
+    post:
+      operationId: createInterview
+      tags: [interviews]
+      summary: Create an interview session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InterviewInput"
+      responses:
+        "201":
+          description: Created interview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Interview"
+  /interviews/{id}:
+    get:
+      operationId: getInterview
+      tags: [interviews]
+      summary: Get an interview session
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Interview session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Interview"
+        "404":
+          description: Interview not found
+    post:
+      operationId: submitInterviewAnswer
+      tags: [interviews]
+      summary: Submit an answer to the current question
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnswerInput"
+      responses:
+        "200":
+          description: Updated interview session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Interview"
+  /interviews/{id}/complete:
+    post:
+      operationId: completeInterview
+      tags: [interviews]
+      summary: Complete an interview and generate feedback
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Completed interview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Interview"
+  /feedback/{id}:
+    get:
+      operationId: getInterviewFeedback
+      tags: [feedback]
+      summary: Get detailed interview feedback
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Detailed feedback report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedbackReport"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +199,157 @@ components:
           type: string
       required:
         - status
+    Profile:
+      type: object
+      required: [id, name, email, targetRole, experienceLevel]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string, format: email }
+        targetRole: { type: string }
+        experienceLevel:
+          type: string
+          enum: [student, beginner, intermediate, experienced]
+        avatarUrl: { type: ["string", "null"] }
+    ProfileUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        targetRole: { type: string }
+        experienceLevel:
+          type: string
+          enum: [student, beginner, intermediate, experienced]
+        avatarUrl: { type: ["string", "null"] }
+    DashboardSummary:
+      type: object
+      required: [averageScore, totalInterviews, strongestSkill, weakestSkill, trend, recommendedAreas]
+      properties:
+        averageScore: { type: number }
+        totalInterviews: { type: integer }
+        strongestSkill: { type: string }
+        weakestSkill: { type: string }
+        trend:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrendPoint"
+        recommendedAreas:
+          type: array
+          items: { type: string }
+    TrendPoint:
+      type: object
+      required: [label, score]
+      properties:
+        label: { type: string }
+        score: { type: number }
+    InterviewInput:
+      type: object
+      required: [targetRole, companyType, experienceLevel, interviewType, difficulty, questionCount, mode]
+      properties:
+        targetRole: { type: string }
+        companyType: { type: string }
+        experienceLevel:
+          type: string
+          enum: [student, beginner, intermediate, experienced]
+        interviewType:
+          type: string
+          enum: [hr, technical, behavioral, mixed]
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        questionCount: { type: integer, minimum: 3, maximum: 15 }
+        mode:
+          type: string
+          enum: [text, voice]
+    Interview:
+      type: object
+      required: [id, targetRole, companyType, experienceLevel, interviewType, difficulty, questionCount, mode, status, currentQuestionIndex, questions, createdAt]
+      properties:
+        id: { type: string }
+        targetRole: { type: string }
+        companyType: { type: string }
+        experienceLevel:
+          type: string
+          enum: [student, beginner, intermediate, experienced]
+        interviewType:
+          type: string
+          enum: [hr, technical, behavioral, mixed]
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        questionCount: { type: integer }
+        mode:
+          type: string
+          enum: [text, voice]
+        status:
+          type: string
+          enum: [in_progress, completed]
+        currentQuestionIndex: { type: integer }
+        score: { type: ["number", "null"] }
+        createdAt: { type: string, format: date-time }
+        completedAt: { type: ["string", "null"], format: date-time }
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/InterviewQuestion"
+    InterviewQuestion:
+      type: object
+      required: [id, prompt, category, answer, state]
+      properties:
+        id: { type: string }
+        prompt: { type: string }
+        category: { type: string }
+        answer: { type: ["string", "null"] }
+        state:
+          type: string
+          enum: [current, pending, answered, skipped]
+    AnswerInput:
+      type: object
+      required: [questionId, answer]
+      properties:
+        questionId: { type: string }
+        answer: { type: string }
+        durationSeconds: { type: ["integer", "null"] }
+    FeedbackReport:
+      type: object
+      required: [interviewId, overallScore, readiness, summary, categoryScores, strengths, weakAreas, topics, questionFeedback]
+      properties:
+        interviewId: { type: string }
+        overallScore: { type: number }
+        readiness:
+          type: string
+          enum: [needs_improvement, developing, good_progress, interview_ready]
+        summary: { type: string }
+        categoryScores:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryScore"
+        strengths:
+          type: array
+          items: { type: string }
+        weakAreas:
+          type: array
+          items: { type: string }
+        topics:
+          type: array
+          items: { type: string }
+        questionFeedback:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuestionFeedback"
+    CategoryScore:
+      type: object
+      required: [label, score]
+      properties:
+        label: { type: string }
+        score: { type: number }
+    QuestionFeedback:
+      type: object
+      required: [question, answer, score, whatWentWell, improve, betterAnswer]
+      properties:
+        question: { type: string }
+        answer: { type: string }
+        score: { type: number }
+        whatWentWell: { type: string }
+        improve: { type: string }
+        betterAnswer: { type: string }
 

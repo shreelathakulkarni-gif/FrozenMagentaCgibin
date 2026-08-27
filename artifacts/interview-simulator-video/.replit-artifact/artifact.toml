@@ -1,0 +1,28 @@
+kind = "video"
+previewPath = "/interview-simulator-video/"
+title = "Interview Simulator — Product Film"
+description = "A short animated product film showing how Interview Simulator turns focused practice into confident interview performance."
+version = "1.0.0"
+id = "artifacts/interview-simulator-video"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/interview-simulator-video/" ]
+localPort = 25708
+
+[services.development]
+run = "pnpm --filter @workspace/interview-simulator-video run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/interview-simulator-video", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/interview-simulator-video/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25708"
+BASE_PATH = "/interview-simulator-video/"

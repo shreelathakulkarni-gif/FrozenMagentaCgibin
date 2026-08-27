@@ -1,0 +1,721 @@
+# AI Interview Simulator – Complete Website UI Prompt
+
+Build a **complete, fully functional, modern AI-powered Interview Simulator website**, including the **landing page, authentication, dashboard, interview setup, live interview experience, AI evaluation, reports, history, profile, and settings**.
+
+The product should feel like a polished **2026 AI career-preparation platform for college students and freshers**. The UI must be highly interactive, visually impressive, student-friendly, and professional.
+
+## 🎯 Product Name
+
+**InterviewAI**
+**Tagline:** *Practice Today. Perform Confidently Tomorrow.*
+
+---
+
+# 🏠 1. LANDING PAGE
+
+Create a premium landing page with a strong AI + Career theme.
+
+### Hero Section
+
+* Large heading: **“Master Your Next Interview with AI”**
+* Short description explaining voice and text-based mock interviews
+* Primary CTA: **Start Practicing**
+* Secondary CTA: **How It Works**
+* Modern AI interviewer illustration/avatar
+* Animated voice waveform
+* Floating interview-related cards and subtle glowing elements
+
+### Feature Section
+
+Show interactive cards for:
+
+* 🎤 Voice Interviews
+* 💬 Text Interviews
+* 🧠 AI Feedback
+* 📊 Performance Analytics
+* 📄 Resume-Based Questions
+* 🎯 Personalized Learning
+
+### How It Works
+
+Display a clean 3-step process:
+
+**1. Choose Your Interview → 2. Practice with AI → 3. Improve with Feedback**
+
+### Additional Sections
+
+* Benefits for students and freshers
+* Testimonials
+* Statistics section
+* FAQ
+* Attractive footer with navigation and social links
+
+---
+
+# 🔐 2. AUTHENTICATION PAGES
+
+Create modern Login and Sign-Up pages.
+
+### Include
+
+* Email input
+* Password input
+* Show/hide password
+* Remember me
+* Forgot password
+* Google Sign-In
+* Form validation
+* Loading states
+* Error messages
+
+Use a split-screen or glassmorphism layout with an attractive AI/career illustration.
+
+---
+
+# 👋 3. USER ONBOARDING
+
+After registration, guide the user through a short onboarding flow.
+
+### Step 1 – Basic Profile
+
+* Full name
+* College/University
+* Education level
+
+### Step 2 – Career Goal
+
+* Target job role
+* Preferred industry
+* Experience level
+
+### Step 3 – Skills
+
+Allow selecting multiple skills such as:
+
+* Java
+* Python
+* JavaScript
+* React
+* AI/ML
+* SQL
+* Data Structures
+
+Show a progress indicator and allow users to go back and edit selections.
+
+---
+
+# 📊 4. MAIN DASHBOARD
+
+Create a beautiful and information-rich dashboard.
+
+## Sidebar Navigation
+
+Include:
+
+* 🏠 Dashboard
+* 🎤 Start Interview
+* 📊 Performance
+* 📜 Interview History
+* 🔖 Saved Questions
+* 🎯 Learning Roadmap
+* 🏆 Achievements
+* 👤 Profile
+* ⚙️ Settings
+* 🚪 Logout
+
+Sidebar should be collapsible on desktop and mobile responsive.
+
+## Top Navigation
+
+Include:
+
+* Search
+* Notification icon
+* Dark/Light mode toggle
+* User profile dropdown
+
+## Dashboard Content
+
+### Welcome Section
+
+Display:
+**“Good Morning, [User]! 👋”**
+
+Show motivational text:
+*“You're one interview closer to your dream job.”*
+
+Include a prominent **Start New Interview** button.
+
+### Overview Cards
+
+Display:
+
+* 🎤 Total Interviews
+* 📈 Average Score
+* 🔥 Practice Streak
+* 🎯 Career Readiness Score
+
+Use animated counters and small trend indicators.
+
+### Performance Overview
+
+Add an interactive chart showing interview performance over time.
+
+Allow filtering by:
+
+* Week
+* Month
+* Year
+
+### Skills Analysis
+
+Display a radar chart or progress cards for:
+
+* Communication
+* Technical Knowledge
+* Confidence
+* Problem Solving
+* Answer Quality
+
+Highlight:
+
+* 💪 Strongest Skill
+* 🚀 Skill to Improve
+
+### Continue Practicing
+
+Show recommendation cards such as:
+
+* Practice HR Interview
+* Improve Java Fundamentals
+* Try a Behavioral Interview
+* Practice Communication Skills
+
+Each card must have a working **Start Practice** button.
+
+### Recent Interviews
+
+Display recent interview sessions in a table or card layout.
+
+Columns:
+
+* Interview Type
+* Target Role
+* Date
+* Score
+* Status
+* View Report
+
+---
+
+# 🎤 5. INTERVIEW SETUP PAGE
+
+Create a clean multi-step interview configuration screen.
+
+### Select
+
+**Target Role**
+
+* Software Developer
+* Java Developer
+* Python Developer
+* AI/ML Engineer
+* Data Analyst
+* Web Developer
+* UI/UX Designer
+
+**Interview Type**
+
+* HR
+* Technical
+* Behavioral
+* Mixed
+
+**Experience Level**
+
+* Student/Fresher
+* Beginner
+* Intermediate
+* Experienced
+
+**Difficulty**
+
+* Easy
+* Medium
+* Hard
+* Adaptive AI
+
+**Interview Mode**
+
+* 🎤 Voice
+* 💬 Text
+
+**Number of Questions**
+
+* 5
+* 10
+* 15
+* Custom
+
+### Advanced Options
+
+* Upload Resume
+* Paste Job Description
+* Enable Follow-Up Questions
+* Enable Real-Time Feedback
+* Enable Confidence Analysis
+
+Show a **Start Interview** button that only activates when required fields are selected.
+
+---
+
+# 🤖 6. LIVE INTERVIEW ROOM
+
+This is one of the most important pages.
+
+Create an immersive interview environment where the AI behaves like a real interviewer.
+
+## Header
+
+Display:
+
+* Interview progress: **Question 3 of 10**
+* Progress bar
+* Timer
+* Pause button
+* End Interview button
+
+## Main Interview Area
+
+* AI interviewer avatar
+* AI name: **AIRA – Your AI Interview Coach**
+* Current AI question displayed prominently
+* Typing/thinking animation while AI processes
+
+## Voice Mode
+
+Include:
+
+* Large animated microphone button
+* Voice waveform animation
+* Listening status
+* Live speech transcription
+* Pause recording
+* Stop recording
+* Replay AI question
+* Submit Answer
+
+Show microphone permissions and error states properly.
+
+## Text Mode
+
+Include:
+
+* Large text response area
+* Word counter
+* Character counter
+* Save draft automatically
+* Submit Answer
+* Skip Question
+
+## Smart Interaction
+
+AI should:
+
+* Ask one question at a time
+* Generate follow-up questions dynamically
+* Adjust difficulty based on performance
+* Avoid repeated questions
+* Remember previous answers during the session
+
+---
+
+# 🧠 7. REAL-TIME AI ANALYSIS
+
+Create a subtle side panel that shows live analysis without distracting the user.
+
+Display optional indicators for:
+
+* Answer relevance
+* Speaking pace
+* Confidence
+* Filler words
+* Answer duration
+
+For text mode:
+
+* Clarity
+* Structure
+* Technical relevance
+
+Do not reveal the complete score until the interview is finished.
+
+---
+
+# 🎉 8. INTERVIEW COMPLETION SCREEN
+
+After completing the interview, display an engaging success screen.
+
+### Show
+
+**“Interview Complete! 🎉”**
+
+Include:
+
+* Overall score
+* Short AI summary
+* Performance level
+* Comparison with previous interview
+
+Buttons:
+
+* **View Full Report**
+* **Practice Again**
+* **Go to Dashboard**
+
+Add subtle confetti or achievement animation for good performance.
+
+---
+
+# 📈 9. DETAILED PERFORMANCE REPORT
+
+Create a premium analytics dashboard.
+
+## Overall Score
+
+Display a large animated circular score out of 100.
+
+## Category Breakdown
+
+Show scores for:
+
+* Communication
+* Technical Knowledge
+* Confidence
+* Problem Solving
+* Answer Quality
+* Relevance
+
+Use progress bars and charts.
+
+## AI Summary
+
+Provide:
+
+* Overall performance summary
+* Top strengths
+* Main weaknesses
+* Personalized recommendations
+
+## Question-by-Question Analysis
+
+For every question show:
+
+**Question**
+**Your Answer**
+**Score**
+**What You Did Well**
+**What Could Be Improved**
+**Suggested Better Answer**
+
+Use expandable cards or an accordion layout.
+
+## Improvement Plan
+
+Generate:
+
+* Topics to revise
+* Skills to practice
+* Recommended interview type
+* Personalized weekly practice plan
+
+Add:
+
+* Download Report
+* Share Progress
+* Practice Weak Areas
+
+All actions should work.
+
+---
+
+# 📜 10. INTERVIEW HISTORY
+
+Create a searchable and filterable history page.
+
+Allow filtering by:
+
+* Interview Type
+* Job Role
+* Date
+* Score Range
+
+Each interview card should show:
+
+* Role
+* Interview type
+* Date
+* Score
+* Readiness level
+
+Actions:
+
+* View Report
+* Retake Similar Interview
+* Delete Interview
+
+Include confirmation before deletion.
+
+---
+
+# 🔖 11. SAVED QUESTIONS
+
+Allow users to save difficult interview questions.
+
+Each card should include:
+
+* Question
+* Category
+* Difficulty
+* Saved date
+
+Actions:
+
+* Practice Again
+* Remove
+* Mark as Mastered
+
+---
+
+# 🎯 12. PERSONALIZED LEARNING ROADMAP
+
+Create an AI-generated roadmap based on interview performance.
+
+Example:
+
+### Week 1
+
+* Improve Java Fundamentals
+* Practice Arrays and Strings
+
+### Week 2
+
+* Practice HR Questions
+* Improve Answer Structure
+
+### Week 3
+
+* Solve Technical Problems
+* Complete a Mock Interview
+
+Show completion percentages and working checkboxes.
+
+Add a **Regenerate AI Roadmap** button.
+
+---
+
+# 🏆 13. ACHIEVEMENTS PAGE
+
+Gamify the experience.
+
+Create achievement badges such as:
+
+* 🎤 First Interview
+* 🔥 7-Day Streak
+* 💯 Score 90+
+* 🧠 Technical Master
+* 🗣️ Communication Star
+* 🚀 Interview Ready
+
+Show locked and unlocked states.
+
+Include:
+
+* Current streak
+* Total points
+* Achievement progress
+
+---
+
+# 👤 14. PROFILE PAGE
+
+Allow users to manage:
+
+* Profile photo
+* Full name
+* College
+* Target role
+* Experience level
+* Skills
+* Career goal
+
+Show profile completion percentage.
+
+Include an **Edit Profile** and **Save Changes** flow.
+
+---
+
+# ⚙️ 15. SETTINGS PAGE
+
+Include:
+
+### Appearance
+
+* Light mode
+* Dark mode
+* System mode
+
+### Interview Preferences
+
+* Default interview type
+* Default difficulty
+* Voice language
+* AI feedback level
+
+### Notifications
+
+* Practice reminders
+* Weekly progress reports
+* Achievement notifications
+
+### Privacy
+
+* Manage interview history
+* Download personal data
+* Delete account
+
+All toggles and settings must update properly.
+
+---
+
+# 🤖 AI FEATURES TO IMPLEMENT
+
+The AI interviewer should:
+
+* Generate role-specific questions
+* Analyze resume content
+* Use job descriptions for personalized questions
+* Ask intelligent follow-up questions
+* Adapt difficulty dynamically
+* Detect repeated answers
+* Evaluate answer relevance
+* Analyze answer structure
+* Suggest improved answers
+* Generate personalized feedback
+* Create learning roadmaps
+
+### Voice Intelligence
+
+When voice mode is used, analyze:
+
+* Speaking pace
+* Long pauses
+* Filler words such as “um”, “uh”, and “like”
+* Confidence indicators
+* Answer duration
+
+Present this feedback constructively.
+
+---
+
+# 🎨 COMPLETE DESIGN SYSTEM
+
+## Visual Style
+
+Use a **modern AI SaaS dashboard aesthetic** with a strong student-friendly personality.
+
+* Clean layouts
+* Glassmorphism cards
+* Smooth gradients
+* Rounded 16–24px corners
+* Soft shadows
+* Subtle borders
+* Smooth micro-interactions
+* Premium animations
+
+## Theme
+
+Primary visual direction:
+
+* Deep navy / dark blue
+* Electric blue
+* Violet / purple accents
+* Cyan highlights
+* Clean white text and surfaces
+
+Do not make the interface overly dark or overly corporate. Balance professionalism with an energetic, motivating student experience.
+
+## Typography
+
+Use a modern, highly readable sans-serif font.
+
+Create clear hierarchy:
+
+* Large bold hero headings
+* Clean dashboard headings
+* Comfortable body text
+* Small but readable labels
+
+---
+
+# 📱 RESPONSIVE DESIGN
+
+The entire website must be fully responsive.
+
+### Desktop
+
+* Full sidebar
+* Multi-column analytics
+* Large interview interface
+
+### Tablet
+
+* Collapsible sidebar
+* Adaptive cards
+
+### Mobile
+
+* Bottom navigation or drawer
+* Single-column layout
+* Mobile-friendly interview controls
+* Large accessible microphone button
+
+---
+
+# ⚡ FUNCTIONAL REQUIREMENTS
+
+**Every button and interactive component must work.**
+
+Implement:
+
+* Proper routing between all pages
+* Authentication flow
+* Form validation
+* Loading states
+* Empty states
+* Error states
+* Success messages
+* Working filters and search
+* Working dark/light mode
+* Working sidebar navigation
+* Functional interview timer
+* Question progression
+* Save and retrieve interview history
+* Bookmark functionality
+* Achievement tracking
+* Profile editing
+* Settings persistence
+
+Do not create dead buttons or placeholder interactions.
+
+Use clean, reusable components and maintain a scalable architecture. Where external APIs are not connected, create realistic mock services and clearly structured API layers so AI, authentication, speech recognition, text-to-speech, and database services can be integrated later.
+
+# 🚀 FINAL EXPECTATION
+
+The final website should feel like a **real startup product**, not a basic student project.
+
+Create a polished, immersive, and intelligent platform where users can:
+
+**Set career goals → Practice realistic interviews → Speak or type answers → Get AI-powered evaluation → Track improvement → Follow a personalized roadmap → Become interview ready.**
+
+Make the UI visually outstanding, smooth, modern, and memorable, while keeping it extremely easy for students and freshers to use.

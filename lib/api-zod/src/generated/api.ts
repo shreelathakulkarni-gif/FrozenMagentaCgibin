@@ -23,7 +23,7 @@ export const HealthCheckResponse = zod.object({
 export const GetProfileResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
-  "email": zod.email(),
+  "email": zod.string(),
   "targetRole": zod.string(),
   "experienceLevel": zod.enum(['student', 'beginner', 'intermediate', 'experienced']),
   "avatarUrl": zod.string().nullish()
@@ -43,7 +43,7 @@ export const UpdateProfileBody = zod.object({
 export const UpdateProfileResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
-  "email": zod.email(),
+  "email": zod.string(),
   "targetRole": zod.string(),
   "experienceLevel": zod.enum(['student', 'beginner', 'intermediate', 'experienced']),
   "avatarUrl": zod.string().nullish()
@@ -55,7 +55,7 @@ export const UpdateProfileResponse = zod.object({
  */
 export const GetDashboardSummaryResponse = zod.object({
   "averageScore": zod.number(),
-  "totalInterviews": zod.int(),
+  "totalInterviews": zod.number(),
   "strongestSkill": zod.string(),
   "weakestSkill": zod.string(),
   "trend": zod.array(zod.object({
@@ -80,10 +80,10 @@ export const ListInterviewsResponseItem = zod.object({
   "experienceLevel": zod.enum(['student', 'beginner', 'intermediate', 'experienced']),
   "interviewType": zod.enum(['hr', 'technical', 'behavioral', 'mixed']),
   "difficulty": zod.enum(['easy', 'medium', 'hard']),
-  "questionCount": zod.int(),
+  "questionCount": zod.number(),
   "mode": zod.enum(['text', 'voice']),
   "status": zod.enum(['in_progress', 'completed']),
-  "currentQuestionIndex": zod.int(),
+  "currentQuestionIndex": zod.number(),
   "score": zod.number().nullish(),
   "createdAt": zod.coerce.date(),
   "completedAt": zod.coerce.date().nullish(),
@@ -112,7 +112,7 @@ export const CreateInterviewBody = zod.object({
   "experienceLevel": zod.enum(['student', 'beginner', 'intermediate', 'experienced']),
   "interviewType": zod.enum(['hr', 'technical', 'behavioral', 'mixed']),
   "difficulty": zod.enum(['easy', 'medium', 'hard']),
-  "questionCount": zod.int().min(createInterviewBodyQuestionCountMin).max(createInterviewBodyQuestionCountMax),
+  "questionCount": zod.number().min(createInterviewBodyQuestionCountMin).max(createInterviewBodyQuestionCountMax),
   "mode": zod.enum(['text', 'voice'])
 })
 
@@ -123,10 +123,10 @@ export const CreateInterviewResponse = zod.object({
   "experienceLevel": zod.enum(['student', 'beginner', 'intermediate', 'experienced']),
   "interviewType": zod.enum(['hr', 'technical', 'behavioral', 'mixed']),
   "difficulty": zod.enum(['easy', 'medium', 'hard']),
-  "questionCount": zod.int(),
+  "questionCount": zod.number(),
   "mode": zod.enum(['text', 'voice']),
   "status": zod.enum(['in_progress', 'completed']),
-  "currentQuestionIndex": zod.int(),
+  "currentQuestionIndex": zod.number(),
   "score": zod.number().nullish(),
   "createdAt": zod.coerce.date(),
   "completedAt": zod.coerce.date().nullish(),
@@ -154,10 +154,10 @@ export const GetInterviewResponse = zod.object({
   "experienceLevel": zod.enum(['student', 'beginner', 'intermediate', 'experienced']),
   "interviewType": zod.enum(['hr', 'technical', 'behavioral', 'mixed']),
   "difficulty": zod.enum(['easy', 'medium', 'hard']),
-  "questionCount": zod.int(),
+  "questionCount": zod.number(),
   "mode": zod.enum(['text', 'voice']),
   "status": zod.enum(['in_progress', 'completed']),
-  "currentQuestionIndex": zod.int(),
+  "currentQuestionIndex": zod.number(),
   "score": zod.number().nullish(),
   "createdAt": zod.coerce.date(),
   "completedAt": zod.coerce.date().nullish(),
@@ -181,7 +181,7 @@ export const SubmitInterviewAnswerParams = zod.object({
 export const SubmitInterviewAnswerBody = zod.object({
   "questionId": zod.string(),
   "answer": zod.string(),
-  "durationSeconds": zod.int().nullish()
+  "durationSeconds": zod.number().nullish()
 })
 
 export const SubmitInterviewAnswerResponse = zod.object({
@@ -191,10 +191,10 @@ export const SubmitInterviewAnswerResponse = zod.object({
   "experienceLevel": zod.enum(['student', 'beginner', 'intermediate', 'experienced']),
   "interviewType": zod.enum(['hr', 'technical', 'behavioral', 'mixed']),
   "difficulty": zod.enum(['easy', 'medium', 'hard']),
-  "questionCount": zod.int(),
+  "questionCount": zod.number(),
   "mode": zod.enum(['text', 'voice']),
   "status": zod.enum(['in_progress', 'completed']),
-  "currentQuestionIndex": zod.int(),
+  "currentQuestionIndex": zod.number(),
   "score": zod.number().nullish(),
   "createdAt": zod.coerce.date(),
   "completedAt": zod.coerce.date().nullish(),
@@ -222,10 +222,10 @@ export const CompleteInterviewResponse = zod.object({
   "experienceLevel": zod.enum(['student', 'beginner', 'intermediate', 'experienced']),
   "interviewType": zod.enum(['hr', 'technical', 'behavioral', 'mixed']),
   "difficulty": zod.enum(['easy', 'medium', 'hard']),
-  "questionCount": zod.int(),
+  "questionCount": zod.number(),
   "mode": zod.enum(['text', 'voice']),
   "status": zod.enum(['in_progress', 'completed']),
-  "currentQuestionIndex": zod.int(),
+  "currentQuestionIndex": zod.number(),
   "score": zod.number().nullish(),
   "createdAt": zod.coerce.date(),
   "completedAt": zod.coerce.date().nullish(),

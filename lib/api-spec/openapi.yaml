@@ -205,7 +205,7 @@ components:
       properties:
         id: { type: string }
         name: { type: string }
-        email: { type: string, format: email }
+        email: { type: string }
         targetRole: { type: string }
         experienceLevel:
           type: string
@@ -225,7 +225,7 @@ components:
       required: [averageScore, totalInterviews, strongestSkill, weakestSkill, trend, recommendedAreas]
       properties:
         averageScore: { type: number }
-        totalInterviews: { type: integer }
+        totalInterviews: { type: number }
         strongestSkill: { type: string }
         weakestSkill: { type: string }
         trend:
@@ -256,7 +256,7 @@ components:
         difficulty:
           type: string
           enum: [easy, medium, hard]
-        questionCount: { type: integer, minimum: 3, maximum: 15 }
+        questionCount: { type: number, minimum: 3, maximum: 15 }
         mode:
           type: string
           enum: [text, voice]
@@ -276,14 +276,14 @@ components:
         difficulty:
           type: string
           enum: [easy, medium, hard]
-        questionCount: { type: integer }
+        questionCount: { type: number }
         mode:
           type: string
           enum: [text, voice]
         status:
           type: string
           enum: [in_progress, completed]
-        currentQuestionIndex: { type: integer }
+        currentQuestionIndex: { type: number }
         score: { type: ["number", "null"] }
         createdAt: { type: string, format: date-time }
         completedAt: { type: ["string", "null"], format: date-time }
@@ -308,7 +308,7 @@ components:
       properties:
         questionId: { type: string }
         answer: { type: string }
-        durationSeconds: { type: ["integer", "null"] }
+        durationSeconds: { type: ["number", "null"] }
     FeedbackReport:
       type: object
       required: [interviewId, overallScore, readiness, summary, categoryScores, strengths, weakAreas, topics, questionFeedback]
